@@ -15,7 +15,7 @@
 | 1 | 220 Ω resistor | green channel |
 | 1 | LiPo cell Liter Energy 902025, 3.7 V 400 mAh, red/black leads, **1 cell** (3.7 V nominal; 3.98 V measured 2026-11-24) | **with a protection circuit** (H1), plugged through a JST connector |
 | 1 | 2-pin pigtail matching the cell's plug: **1.25 mm pitch** (measured 2026-11-24), sold as "JST 1.25" (Molex PicoBlade-compatible), or JST-GH if the plug has a latch: table below | soldered on BAT+ / BAT− |
-| 1 | Push button, 4-pin tactile switch (e.g. 6 × 6 mm) | on/off and pairing, on D9; two **diagonal** pins used |
+| 1 | Push button: on the breadboard a 4-pin tactile switch (e.g. 6 × 6 mm, two **diagonal** pins used); in the final build a 3.5 × 6 mm 2-pin switch pressed from underneath (`assembly.md` §3.4) | on/off and pairing, on D9 |
 | – | thin silicone wire (e.g. 28–30 AWG), heat-shrink, Kapton tape | heat-shrink only on joints in the air, Kapton over pads ("Battery connection", step 3) |
 
 No MOSFET, no external divider, no second charger, no resistor or capacitor on the button (internal pull-up and
@@ -127,6 +127,10 @@ switch, whichever way the part is turned, so no need to know which pins are pair
 4. Check before power: multimeter in continuity mode between D9 and GND: **open** at rest, **closed** while pressed.
    If it beeps at rest, the two pins are on the same side of a pair, not diagonal: move one wire.
 
+In the final build the button is a **3.5 × 6 mm 2-pin** switch glued upside down on the floor of the base, pressed
+from underneath next to the USB-C (`assembly.md` §3.4): its two pins are the two sides of the switch, so the same
+rule applies with no diagonal to find (one pin → D9, the other → the board's ground).
+
 What it does (`zigbee.md` §8): **short press** = light on/off (as a Zigbee Toggle command). **Hold 5 s** = pairing
 (leaving the current network first if joined): the lamp breathes blue while it searches, then shows green (joined) or
 amber (failed). No factory reset on the button (`zigbee reset` on the console). D1 stays the recovery escape; D9 is
@@ -197,10 +201,11 @@ charging path.
 
 **Option 1 (preferred): direct access to the XIAO's connector.**
 Mount the XIAO so its USB-C receptacle faces a hole in the base of the lamp. The board is about 21 × 17.8 mm [S1].
-Standing upright with the connector pointing down, it is 21 mm tall: 1.5 mm above the rim of the measured base
-(inner Ø 36.5 × 19.5 mm, item H11). That is the placement chosen for the final build, with the plug inserted from
-underneath through a window in the floor: see `assembly.md` (comparison with tilted and flat, clearances, perfboard
-layout and assembly procedure).
+Standing upright with the connector pointing down, it is 21 mm tall, 1.5 mm more than the measured base (inner
+Ø 36.5 × 19.5 mm, item H11). The final build sinks its bottom 1.5 mm into an opening in the floor, so its top is
+flush with the rim, and the cable plugs in from underneath; the button is also pressed from underneath, next to it.
+Nothing is cut in the wall. See `assembly.md` (placement, drawings with every wire's length, perfboard layout and
+assembly procedure).
 
 **Option 2: a short internal USB-C extension.**
 Use a **complete** USB-C extension (male plug into the XIAO, female panel-mount socket in the base), with all wires

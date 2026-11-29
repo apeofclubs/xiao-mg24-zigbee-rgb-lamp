@@ -110,7 +110,7 @@ def frame(svg, title, subtitle):
     svg.line(cx, cy + 22, cx, cy - 18, "#333", 2.5)
     svg.add(f'<polygon points="{cx},{cy - 28} {cx - 7},{cy - 14} {cx + 7},{cy - 14}" fill="#333"/>')
     svg.text(cx, cy - 34, "N", size=15, weight="bold")
-    svg.text(svg.ox + BOARD_W * S / 2, oy - 58, "north edge: row 1, button side (north wall)", size=12, fill="#555")
+    svg.text(svg.ox + BOARD_W * S / 2, oy - 58, "north edge: row 1, plug side", size=12, fill="#555")
     # west / east
     west_x, east_x = (ox + BOARD_W * S + 50, ox - 50) if svg.mirrored else (ox - 50, ox + BOARD_W * S + 50)
     svg.text(west_x, oy + BOARD_H * S / 2 + 5, "W", size=15, weight="bold", fill="#777")
